@@ -47,7 +47,7 @@ padding:calc(40px + env(safe-area-inset-top,0px)) 16px calc(30px + env(safe-area
 #gift{width:100%;padding-top:6px;animation:rise .9s both}
 [hidden]{display:none!important}
 @keyframes rise{from{opacity:0;transform:translateY(30px)}}
-h2{font-size:1.35rem;margin-bottom:6px}
+h2{font-size:1.35rem;margin-bottom:6px;outline:0}
 .cover{display:block;width:min(70%,230px);margin:18px auto 12px;border-radius:8px;border:1px solid var(--gold);box-shadow:0 18px 40px #000}
 h1{font:400 3.2rem/1 "Pirata One","Old English Text MT",Georgia,serif;color:var(--ice)}
 .btn{display:flex;align-items:center;justify-content:center;min-height:60px;margin:18px auto;max-width:320px;border-radius:30px;background:linear-gradient(#f0d58f,var(--gold));color:var(--coal);font-weight:600;font-size:1.15rem;text-decoration:none;box-shadow:0 6px 0 #7d6230,0 12px 28px rgba(0,0,0,.5);transition:transform .15s,box-shadow .15s}
@@ -60,16 +60,9 @@ h1{font:400 3.2rem/1 "Pirata One","Old English Text MT",Georgia,serif;color:var(
 #audio button[aria-pressed=false]::after{content:"";position:absolute;left:9px;right:9px;top:21px;height:2px;background:currentColor;transform:rotate(-45deg)}
 @media(prefers-reduced-motion:reduce){*,#body{animation:none!important;transition:none!important}#snow{display:none}}
 /* ===== mobile: size to the screen, respond to touch ===== */
-:root{--box:clamp(200px,46vh,320px)}
-@supports (height:1svh){:root{--box:clamp(200px,46svh,320px)}}
 html,body{overflow-x:hidden}
-main{min-height:100vh;min-height:100dvh}
-#arena{height:var(--box);flex:none}
 #box{width:min(100%,var(--box));-webkit-touch-callout:none}
 #shadow{width:calc(var(--box) * .65)}
-.open #arena{height:calc(var(--box) * .8)}
-.open #box{width:min(100%,calc(var(--box) * .75))}
-.open #shadow{width:calc(var(--box) * .48)}
 #char{transform-origin:50% 95%;transition:transform .12s,filter .12s}
 #box.down #char{transform:scale(1.07,.9);filter:brightness(1.18)}
 #char.nope{animation:nope .3s}
@@ -80,32 +73,27 @@ main{min-height:100vh;min-height:100dvh}
 #audio button:focus-visible,.btn:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
 #nojs{font-size:.95rem;margin-bottom:8px}#nojs a{color:var(--gold);display:inline-block;padding:12px}
 @media(prefers-reduced-motion:reduce){#box.down #char{transform:none}}
-/* ===== phones: the whole gift fits on one screen ===== */
-main{padding-left:calc(16px + env(safe-area-inset-left,0px));padding-right:calc(16px + env(safe-area-inset-right,0px))}
-.open #slot,.open #count{display:none}
-.open main{padding-top:calc(30px + env(safe-area-inset-top,0px))}
-.open #arena{height:clamp(90px,17vh,170px);height:clamp(90px,17svh,170px)}
-.open #box{width:clamp(93px,17.5vh,176px);width:clamp(93px,17.5svh,176px)}
-.open #shadow{width:clamp(60px,11svh,110px)}
-.open #gift{padding-top:4px;line-height:1.35}
-.open h2{font-size:1.25rem;margin-bottom:4px}
-.open .cover{width:min(58%,24vh,230px);width:min(58%,24svh,230px);margin:10px auto 8px}
-.open h1{font-size:2.6rem}
-.open .btn{margin:12px auto 18px}
-@media(max-height:520px){#slot{height:88px}#intro{font-size:1.1rem}:root{--box:170px}.open .cover{width:90px}}
-/* ===== no scrolling: the screen stays still while the box performs ===== */
+/* ===== one layout, scaled by script to fit any screen ===== */
+:root{--box:300px}
 html,body{overscroll-behavior:none}
-body{min-height:0}
-:root{--box:clamp(110px,calc(100vh - 260px),320px)}
-@supports (height:1svh){:root{--box:clamp(110px,calc(100svh - 260px),320px)}}
-body:not(.open){position:fixed;inset:0;overflow:hidden}
-body:not(.open) main{height:100%;min-height:0}
-.open main{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
-.open .cover{width:clamp(76px,calc(100vh - 486px),230px);width:clamp(76px,calc(100svh - 486px),230px);max-width:58%}
-.open h1{font-size:2.4rem}
-.open .btn{margin:12px auto 10px}
+body{position:fixed;inset:0;overflow:hidden;min-height:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+main{position:absolute;left:50%;top:50%;width:380px;max-width:none;min-height:0;margin:0;padding:80px 12px 16px;transform:translate(-50%,-50%)}
+#arena{height:var(--box);flex:none}
+.open #slot,.open #count{display:none}
+.open main{padding-top:48px}
+.open #arena{height:130px}
+.open #box{width:135px}
+.open #shadow{width:90px}
+.open #gift{line-height:1.35}
+.open h2{font-size:1.25rem;margin-bottom:4px}
+.open .cover{width:150px;margin:10px auto 8px}
+.open h1{font-size:2.6rem}
+.open .btn{margin:12px auto 14px}
 .open #gift p:last-child{margin-top:6px!important}
-@media(max-height:520px){:root{--box:clamp(100px,calc(100vh - 230px),320px)}}
+.wide main{display:grid;grid-template-columns:300px 1fr;column-gap:8px;align-items:center;justify-items:center;padding:16px 0}
+.wide #slot{grid-area:1/1;align-self:end}.wide #count{grid-area:2/1;align-self:start}.wide #arena{grid-area:1/2/3/3}
+.wide.open #arena{grid-area:1/1;height:230px}.wide.open #box{width:230px}.wide.open #gift{grid-area:1/2}.wide.open .cover{width:96px}
+.wide #audio{flex-direction:column}
 </style>
 </head>
 <body>
@@ -404,7 +392,7 @@ async function escape() {
   say('“WAIT. YOU’RE ACTUALLY DOING THIS?”'); face('scared'); playVoice('suspicious');
   look(-10, 0); await wait(350); look(10, 0); await wait(350); look(0, 0); face('shock'); setState('escape'); tone(250, 900, { d: .3, vol: .14, a: .2, type: 'triangle' }); await wait(300);
   // keep every dash inside the screen
-  const dx = Math.max(20, Math.min(130, document.documentElement.clientWidth / 2 - box.offsetWidth * .39 - 8));
+  const dx = Math.max(20, $('#arena').offsetWidth / 2 - box.offsetWidth * .39 - 8);
   box.style.transformOrigin = '50% 65%'; // tumble around its middle, not its feet
   arms(60, -60); face('scared'); playWhoosh(.22, -.2, .8); playFootsteps(.25, 8, .7, -.7); playWhoosh(.55, .8, -.8); playStumble(.93); playThump(1.4);
   move(['none', `translateX(${dx}px)`, `translateX(${-dx}px)`, 'none'], 1400, shadow);
@@ -447,7 +435,7 @@ async function surrender() {
   const cta = $('.btn'); cta.style.pointerEvents = 'none'; setTimeout(() => cta.style.pointerEvents = '', 700); // no stray taps as it appears
   $('#gift h2').focus({ preventScroll: true });
   await wait(100);
-  scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+  fit();
 }
 
 /* State machine: idle > firstReaction > waiting1 > secondReaction > escape > waiting2 > thirdReaction > opening > revealed.
@@ -483,13 +471,31 @@ box.addEventListener('click', async e => {
   progress(after === 'waiting1' ? 'Tap the box again' : after === 'waiting2' ? 'One more tap' : 'Opened');
 });
 
-/* Stop finger drags from sliding the page (iPhone Safari needs this as well as the CSS).
-   Scrolling stays available only if the opened gift is taller than the screen; pinch zoom still works. */
+/* Stop finger drags from sliding the page; pinch zoom still works. */
 document.addEventListener('touchmove', e => {
   const zoomed = window.visualViewport && visualViewport.scale > 1.01;
-  const tall = document.body.classList.contains('open') && document.documentElement.scrollHeight > innerHeight + 2;
-  if (e.touches.length === 1 && !zoomed && !tall && e.cancelable) e.preventDefault();
+  if (e.touches.length === 1 && !zoomed && e.cancelable) e.preventDefault();
 }, { passive: false });
+
+/* Fit to screen: measure the gift at its design size, then scale it to the space available */
+const stage = $('main');
+function fit() {
+  const b = document.body, cs = getComputedStyle(b), px = k => parseFloat(cs[k]) || 0;
+  const vw = b.clientWidth - px('paddingLeft') - px('paddingRight'), vh = b.clientHeight - px('paddingTop') - px('paddingBottom');
+  if (vw <= 0 || vh <= 0) return;
+  const wide = vh < 560 && vw > vh * 1.15; // phone held sideways
+  b.classList.toggle('wide', wide);
+  const W = wide ? 640 : 380;
+  stage.style.width = W + 'px';
+  const k = Math.min((vw - (wide ? 112 : 0)) / W, vh / stage.offsetHeight, 1.5);
+  stage.style.left = px('paddingLeft') + vw / 2 + 'px';
+  stage.style.top = px('paddingTop') + vh / 2 + 'px';
+  stage.style.transform = `translate(-50%,-50%) scale(${k})`;
+}
+if (window.ResizeObserver) { const ro = new ResizeObserver(fit); ro.observe(stage); ro.observe(document.body); }
+addEventListener('resize', fit);
+addEventListener('orientationchange', () => setTimeout(fit, 250));
+fit();
 
 /* Eyes follow the pointer or finger */
 function track(e) {
