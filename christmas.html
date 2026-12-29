@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101C35">
-<title>A box for Hdil</title>
-<meta property="og:title" content="Hdil, there's a box for you">
+<title>A box for Hadil</title>
+<meta property="og:title" content="Hadil, there's a box for you">
 <meta property="og:description" content="Good luck opening it.">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
@@ -80,6 +80,19 @@ main{min-height:100vh;min-height:100dvh}
 #audio button:focus-visible,.btn:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
 #nojs{font-size:.95rem;margin-bottom:8px}#nojs a{color:var(--gold);display:inline-block;padding:12px}
 @media(prefers-reduced-motion:reduce){#box.down #char{transform:none}}
+/* ===== phones: the whole gift fits on one screen ===== */
+main{padding-left:calc(16px + env(safe-area-inset-left,0px));padding-right:calc(16px + env(safe-area-inset-right,0px))}
+.open #slot,.open #count{display:none}
+.open main{padding-top:calc(30px + env(safe-area-inset-top,0px))}
+.open #arena{height:clamp(90px,17vh,170px);height:clamp(90px,17svh,170px)}
+.open #box{width:clamp(93px,17.5vh,176px);width:clamp(93px,17.5svh,176px)}
+.open #shadow{width:clamp(60px,11svh,110px)}
+.open #gift{padding-top:4px;line-height:1.35}
+.open h2{font-size:1.25rem;margin-bottom:4px}
+.open .cover{width:min(58%,24vh,230px);width:min(58%,24svh,230px);margin:10px auto 8px}
+.open h1{font-size:2.6rem}
+.open .btn{margin:12px auto 18px}
+@media(max-height:520px){#slot{height:88px}#intro{font-size:1.1rem}:root{--box:170px}.open .cover{width:90px}}
 </style>
 </head>
 <body>
@@ -138,7 +151,7 @@ main{min-height:100vh;min-height:100dvh}
   <p id="count"></p>
 
   <section id="gift" hidden>
-    <h2 tabindex="-1">Okay, Hdil. This is yours.</h2>
+    <h2 tabindex="-1">Okay, Hadil. This is yours.</h2>
     <p>Made you a little soundtrack. Thought you might appreciate some good music.</p>
     <svg class="cover" viewBox="0 0 200 200" role="img" aria-label="blue monday cover art">
       <path fill="#101C35" d="M0 0h200v200H0z"/><g stroke="#a9d3ee" fill="none" opacity=".45"><circle cx="100" cy="86" r="52"/><circle cx="100" cy="86" r="66"/><circle cx="100" cy="86" r="80"/></g>
@@ -404,7 +417,7 @@ async function surrender() {
   $('#lasso').setAttribute('opacity', 1); tone(500, 90, { d: .3, vol: .2, type: 'triangle', wob: [30, 60] }); playStumble(.27);
   await move(['translateX(10px) rotate(7deg)', 'translateX(10px) rotate(-17deg) translateY(12px)', 'rotate(7deg)', 'none'], 800);
   face('sad'); arms(0, 0); playVoice('relieved'); say('“Okay, okay. You win.”'); await wait(1400);
-  face('happy'); playVoice('happy'); say('“This one’s for Hdil, anyway.”'); await wait(1500);
+  face('happy'); playVoice('happy'); say('“This one’s for Hadil, anyway.”'); await wait(1500);
   $('#lasso').setAttribute('opacity', 0);
   await move(['none', 'scale(1.12,.84)', 'scale(.94,1.08)', 'none'], 500);
   setState('opening'); playBoxOpening(); playSparkle(.3, 10);
@@ -414,14 +427,14 @@ async function surrender() {
   $('#peek').style.transform = 'translateY(-48px)';
   arms(115, -115); burst(45);
   await wait(1500);
-  say('“Go on. Take it.”');
+  say('“Go on. Take it.”'); await wait(1100);
   $('#gift').hidden = false; playRevealChime();
   setTimeout(() => { ramp(amb, 1, 2); if (musicOn) ramp(mus, .7, 2); }, 2600);
   document.body.classList.add('open');
   const cta = $('.btn'); cta.style.pointerEvents = 'none'; setTimeout(() => cta.style.pointerEvents = '', 700); // no stray taps as it appears
   $('#gift h2').focus({ preventScroll: true });
   await wait(100);
-  $('#gift').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'nearest' });
+  scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
 }
 
 /* State machine: idle > firstReaction > waiting1 > secondReaction > escape > waiting2 > thirdReaction > opening > revealed.
