@@ -93,6 +93,19 @@ main{padding-left:calc(16px + env(safe-area-inset-left,0px));padding-right:calc(
 .open h1{font-size:2.6rem}
 .open .btn{margin:12px auto 18px}
 @media(max-height:520px){#slot{height:88px}#intro{font-size:1.1rem}:root{--box:170px}.open .cover{width:90px}}
+/* ===== no scrolling: the screen stays still while the box performs ===== */
+html,body{overscroll-behavior:none}
+body{min-height:0}
+:root{--box:clamp(110px,calc(100vh - 260px),320px)}
+@supports (height:1svh){:root{--box:clamp(110px,calc(100svh - 260px),320px)}}
+body:not(.open){position:fixed;inset:0;overflow:hidden}
+body:not(.open) main{height:100%;min-height:0}
+.open main{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.open .cover{width:clamp(76px,calc(100vh - 486px),230px);width:clamp(76px,calc(100svh - 486px),230px);max-width:58%}
+.open h1{font-size:2.4rem}
+.open .btn{margin:12px auto 10px}
+.open #gift p:last-child{margin-top:6px!important}
+@media(max-height:520px){:root{--box:clamp(100px,calc(100vh - 230px),320px)}}
 </style>
 </head>
 <body>
@@ -469,6 +482,14 @@ box.addEventListener('click', async e => {
   setState(after);
   progress(after === 'waiting1' ? 'Tap the box again' : after === 'waiting2' ? 'One more tap' : 'Opened');
 });
+
+/* Stop finger drags from sliding the page (iPhone Safari needs this as well as the CSS).
+   Scrolling stays available only if the opened gift is taller than the screen; pinch zoom still works. */
+document.addEventListener('touchmove', e => {
+  const zoomed = window.visualViewport && visualViewport.scale > 1.01;
+  const tall = document.body.classList.contains('open') && document.documentElement.scrollHeight > innerHeight + 2;
+  if (e.touches.length === 1 && !zoomed && !tall && e.cancelable) e.preventDefault();
+}, { passive: false });
 
 /* Eyes follow the pointer or finger */
 function track(e) {
